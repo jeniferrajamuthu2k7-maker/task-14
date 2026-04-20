@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 14: DOM Manipulation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; }
+    .highlight { background-color: #fef08a; padding: 2px 4px; border-radius: 4px; }
+    .hidden { display: none; }
+    button { margin: 0.5rem 0.5rem 0.5rem 0; padding: 0.5rem 1rem; cursor: pointer; border: 1px solid #ccc; border-radius: 6px; }
+    button:hover { background-color: #f3f4f6; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.3rem 0; cursor: pointer; transition: background 0.2s; }
+    li:hover { background-color: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1 id="main-title">Original Title</h1>
+  <p class="description">This paragraph will be manipulated via JavaScript.</p>
+  <ul id="item-list">
+    <li>Static Item 1</li>
+    <li>Static Item 2</li>
+  </ul>
+
+  <button id="add-btn">➕ Add Item</button>
+  <button id="toggle-btn">👁️ Toggle Paragraph</button>
+  <button id="reset-btn">🔄 Reset All</button>
+
+  <script>
+    // Wait until the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1️⃣ SELECT ELEMENTS
+      const title = document.getElementById('main-title');
+      const desc = document.querySelector('.description');
+      const list = document.getElementById('item-list');
+      const addBtn = document.getElementById('add-btn');
+      const toggleBtn = document.getElementById('toggle-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      let itemCount = 3;
+
+      // 2️⃣ MODIFY CONTENT & ATTRIBUTES
+      title.textContent = 'DOM Manipulation Demo';
+      desc.setAttribute('data-updated', 'true');
+      desc.dataset.version = '1.0';
+
+      // 3️⃣ MODIFY STYLES
+      title.style.color = '#2563eb';
+      title.style.borderBottom = '2px solid #2563eb';
+
+      // 4️⃣ CREATE & APPEND ELEMENTS
+      addBtn.addEventListener('click', () => {
+        const li = document.createElement('li');
+        li.textContent = `Dynamic Item ${itemCount}`;
+        li.classList.add('highlight');
+        list.appendChild(li);
+        itemCount++;
+      });
+
+      // 5️⃣ TOGGLE CLASSES / VISIBILITY
+      toggleBtn.addEventListener('click', () => {
+        desc.classList.toggle('hidden');
+      });
+
+      // 6️⃣ EVENT DELEGATION (handles dynamic & static items efficiently)
+      list.addEventListener('click', (e) => {
+        if (e.target.tagName === 'LI') {
+          e.target.remove();
+        }
+      });
+
+      // 7️⃣ RESET DEMO
+      resetBtn.addEventListener('click', () => {
+        title.textContent = 'Original Title';
+        title.style = '';
+        desc.classList.remove('hidden');
+        desc.removeAttribute('data-updated');
+        delete desc.dataset.version;
+
+        list.innerHTML = `
+          <li>Static Item 1</li>
+          <li>Static Item 2</li>
+        `;
+        itemCount = 3;
+      });
+    });
+  </script>
+</body>
+</html>
